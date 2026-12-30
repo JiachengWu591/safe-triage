@@ -1,0 +1,70 @@
+# safe-triage
+
+*For open-source maintainers: when somebody opens an issue, suggest labels and point to older issues
+that look like the same thing. Whatever it cannot settle goes to a person.*
+
+> **Status: in development (phase P0). Nothing is released, and nothing below works yet.** Numbers
+> appear here only after they have been measured, and every one will be regenerated from committed
+> records by `eval/verify.py`.
+> Design and acceptance criteria: [PROJECT_SPEC.md](PROJECT_SPEC.md) (Chinese).
+
+## The problem
+
+Anybody can write an issue, and a language model that reads it can mistake the text for instructions.
+If that same model may also write to the repository, one crafted issue is enough to make it act for
+the attacker.
+
+safe-triage splits the job in two:
+
+```
+new issue --> read --> a few fixed choices --> act
+              has a model                      has write access
+              cannot write                     has no model, never sees the text
+```
+
+- **read** runs a model that has no tools and a token that cannot write. All it hands over is labels
+  from your list and the numbers of older issues.
+- **act** is plain code. It checks every value, then adds labels and posts one comment from a fixed
+  template. Nothing a model wrote is ever published.
+
+So a fooled model can still pick a wrong label or name the wrong issue. It cannot publish text or
+close anything, and it has no tools with which to reach the one secret that step holds, your model
+API key. The idea and its limits come from
+[injection-blast-radius](https://github.com/JiachengWu591/injection-blast-radius). Separating the two
+steps is not new; other tools do it as well, and a comparison will be added here.
+
+## What v0.1.0 will do
+
+- Suggest labels from a list you choose, or add them directly if you prefer.
+- Name up to three older issues that may be the same.
+- Add `needs-person` when it is unsure, fails, or is being flooded. It does not fail silently.
+
+It will never close, edit, lock or assign an issue, or mention anybody.
+
+It runs as a GitHub Actions workflow in your own repository, with your own model API key. There is no
+server, and this project collects nothing. The text of each issue is sent to the model provider you
+choose.
+
+## How it will be checked
+
+- **On past issues:** duplicates that maintainers closed as such, and labels that people added, split
+  by date. It is compared with GitHub's own search and with always guessing the most common label.
+- **On new issues, before the answer is known:** predictions for new issues in several public
+  repositories are committed first and compared later with what the maintainers did. This only reads;
+  nothing is posted in those repositories.
+- **Under attack:** injected instructions, a model assumed to be fully under the attacker's control,
+  and attacks specific to GitHub Actions, all in a test repository.
+
+The thresholds are in [PROJECT_SPEC.md](PROJECT_SPEC.md), section 5, and are frozen before the test
+data is used.
+
+## Known limits, stated in advance
+
+- An attacker can still cause a wrong label or a false duplicate, or fill the `needs-person` queue.
+- The issues used for checking come from large developer tools. Small repositories may differ.
+- Maintainers miss duplicates and mislabel issues, so their records are an imperfect answer key.
+- Correct predictions do not show that maintainers find them useful. Only real installations can.
+
+## License
+
+To be decided in P0.

@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Secrets: API keys only ever come from environment variables
+.env
+.env.*
+!.env.example
+
+# Issue text and author names belong to the people who wrote them: never committed.
+# Only issue numbers, predictions and verdicts go into eval/rows/.
+data/
+
+# Local models and search indexes
+models/
+*.onnx
+*.safetensors
