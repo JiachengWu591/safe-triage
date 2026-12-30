@@ -3,10 +3,14 @@
 *For open-source maintainers: when somebody opens an issue, suggest labels and point to older issues
 that look like the same thing. Whatever it cannot settle goes to a person.*
 
-> **Status: in development (phase P0). Nothing is released, and nothing below works yet.** Numbers
+> **Status: in development. Nothing is released, and nothing below works yet.** Numbers
 > appear here only after they have been measured, and every one will be regenerated from committed
 > records by `eval/verify.py`.
 > Design and acceptance criteria: [PROJECT_SPEC.md](PROJECT_SPEC.md) (Chinese).
+
+Most of this project is a measurement: how often a tool like this is right on real issues, checked
+against what maintainers did afterwards, with every number recomputable from committed records. The
+workflow itself is a small reference implementation that any repository can install.
 
 ## The problem
 
@@ -33,15 +37,21 @@ new issue --> read --> a few fixed choices --> act
 So a fooled model can still pick a wrong label or name the wrong issue. It cannot publish text or
 close anything, and it has no tools with which to reach the one secret that step holds, your model
 API key. The idea and its limits come from
-[injection-blast-radius](https://github.com/JiachengWu591/injection-blast-radius). Separating the two
-steps is not new; other tools do it as well, and a comparison will be added here.
+[injection-blast-radius](https://github.com/JiachengWu591/injection-blast-radius).
+
+Separating the two steps is not new. GitHub Agentic Workflows does it, and so do the triage workflows
+that openai/codex and google-gemini/gemini-cli run in their own repositories. What this project adds
+is the measurement described below, a comment in which no word comes from a model, and a workflow
+that needs no Copilot licence and works with any inexpensive model. A fuller comparison will be added
+here.
 
 ## What v0.1.0 will do
 
 - Suggest labels from a list you choose, or add them directly if you prefer. A label the issue
   already has is not suggested again.
 - Name up to three older issues that may be the same.
-- Add `needs-person` when it is unsure, fails, or is being flooded. It does not fail silently.
+- Add `needs-person` when it is unsure, fails, or is being flooded. It does not fail silently. You
+  create that label yourself; the tool never creates labels.
 
 It will never close, edit, lock or assign an issue, or mention anybody.
 
@@ -77,7 +87,11 @@ The test data is used once, and the result is published whether or not it meets 
 - The issues used for checking come from large developer tools. Small repositories may differ.
 - Maintainers miss duplicates and mislabel issues, so their records are an imperfect answer key.
 - Correct predictions do not show that maintainers find them useful. Only real installations can.
+- If the `needs-person` label does not exist, the run fails instead of creating it.
+- GitHub Enterprise Server is not supported.
+- GitHub is building similar features itself. If it ships duplicate hints or automatic labels for
+  public repositories, what remains of this project is mainly the measurement.
 
 ## License
 
-To be decided in P0.
+[MIT](LICENSE)
