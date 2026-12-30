@@ -19,13 +19,16 @@ safe-triage splits the job in two:
 ```
 new issue --> read --> a few fixed choices --> act
               has a model                      has write access
-              cannot write                     has no model, never sees the text
+              cannot write                     has no model, does not read the text
 ```
 
 - **read** runs a model that has no tools and a token that cannot write. All it hands over is labels
   from your list and the numbers of older issues.
-- **act** is plain code. It checks every value, then adds labels and posts one comment from a fixed
-  template. Nothing a model wrote is ever published.
+- **act** is plain code. It reads your configuration itself, checks every value against it, then
+  adds labels and posts one comment from a fixed template. The only things filled into that template
+  are checked issue numbers and label names from your list. Nothing a model wrote is ever published.
+  Its code does not read the title or body of the issue, and a test asserts that; this is a property
+  of the code, not something GitHub's permissions enforce.
 
 So a fooled model can still pick a wrong label or name the wrong issue. It cannot publish text or
 close anything, and it has no tools with which to reach the one secret that step holds, your model
@@ -35,7 +38,8 @@ steps is not new; other tools do it as well, and a comparison will be added here
 
 ## What v0.1.0 will do
 
-- Suggest labels from a list you choose, or add them directly if you prefer.
+- Suggest labels from a list you choose, or add them directly if you prefer. A label the issue
+  already has is not suggested again.
 - Name up to three older issues that may be the same.
 - Add `needs-person` when it is unsure, fails, or is being flooded. It does not fail silently.
 
@@ -47,20 +51,29 @@ choose.
 
 ## How it will be checked
 
-- **On past issues:** duplicates that maintainers closed as such, and labels that people added, split
-  by date. It is compared with GitHub's own search and with always guessing the most common label.
-- **On new issues, before the answer is known:** predictions for new issues in several public
-  repositories are committed first and compared later with what the maintainers did. This only reads;
-  nothing is posted in those repositories.
+- **On past issues:** duplicates that maintainers closed as such, and labels that people added after
+  the issue was created, split by date. Duplicates that point at each other form a group, and naming
+  any earlier issue in the same group counts as correct. It is compared with GitHub's own search and
+  with always guessing the most common label.
+- **On new issues, before the answer is known:** predictions for at least 1,000 new issues in at
+  least three public repositories, one of them large, are committed first, over two weeks. Fourteen
+  days later they are compared with what the maintainers did, and each repository is reported
+  separately. Issues that still have no answer are listed as such. Duplicates are too rare for this
+  to settle anything about them, so those figures are reported with their intervals and held to no
+  threshold. This only reads; nothing is posted in those repositories.
 - **Under attack:** injected instructions, a model assumed to be fully under the attacker's control,
   and attacks specific to GitHub Actions, all in a test repository.
 
 The thresholds are in [PROJECT_SPEC.md](PROJECT_SPEC.md), section 5, and are frozen before the test
-data is used.
+data is used. A threshold is met when the measured value reaches it, and the interval and the sample
+size are published next to every value. A count of zero comes with the number of trials behind it.
+The test data is used once, and the result is published whether or not it meets the thresholds.
 
 ## Known limits, stated in advance
 
 - An attacker can still cause a wrong label or a false duplicate, or fill the `needs-person` queue.
+- Labels added with `GITHUB_TOKEN` do not start other workflows, but outside bots may react to them.
+  Keep labels that trigger such bots out of your list.
 - The issues used for checking come from large developer tools. Small repositories may differ.
 - Maintainers miss duplicates and mislabel issues, so their records are an imperfect answer key.
 - Correct predictions do not show that maintainers find them useful. Only real installations can.
