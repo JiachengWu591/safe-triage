@@ -1,2 +1,6 @@
 # Text files are stored with LF in the repository, whatever the editor on Windows writes.
 * text=auto
+
+# The frozen evaluation set is checked by SHA-256 (tests/test_gold_frozen.py), so its bytes
+# must be the same on every platform: always check it out with LF.
+eval/gold/** text eol=lf

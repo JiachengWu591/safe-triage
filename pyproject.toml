@@ -38,6 +38,6 @@ explicit-preview-rules = true
 
 [tool.mypy]
 strict = true
-files = ["src", "tests"]
+files = ["src", "tests", "eval"]
 mypy_path = "src"
 explicit_package_bases = true

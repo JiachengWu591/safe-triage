@@ -1,0 +1,1644 @@
+{
+ "at_creation_seconds": 60,
+ "eval_end_exclusive": "2026-12-01T00:00:00Z",
+ "eval_start": "2025-01-01T00:00:00Z",
+ "rank_seed": "safe-triage-p1-v1",
+ "repos": {
+  "1Panel-dev/1Panel": {
+   "clusters_all_time": {
+    "by_size": {
+     "11+": 1,
+     "2": 140,
+     "3": 23,
+     "4-5": 10,
+     "6-10": 1
+    },
+    "count": 175,
+    "largest": 13
+   },
+   "created_before_a_lower_number": 0,
+   "duplicate_links_all_time": 239,
+   "issues_fetched": 7482,
+   "issues_reported_by_github": 7482,
+   "labels": {
+    "dev": {
+     "distinct": 0,
+     "top": []
+    },
+    "test": {
+     "distinct": 12,
+     "top": [
+      [
+       "status: dev-complete",
+       1019
+      ],
+      [
+       "status: ready-for-release",
+       974
+      ],
+      [
+       "type: optimization",
+       691
+      ],
+      [
+       "type: feature-request",
+       580
+      ],
+      [
+       "type: question",
+       482
+      ],
+      [
+       "type: bug",
+       286
+      ],
+      [
+       "type: app-store",
+       124
+      ],
+      [
+       "type: ai-gateway",
+       102
+      ],
+      [
+       "type: to-be-verified",
+       41
+      ],
+      [
+       "type: app",
+       30
+      ],
+      [
+       "status: under-discussion",
+       12
+      ],
+      [
+       "priority: low",
+       2
+      ]
+     ]
+    }
+   },
+   "repository_labels": 32,
+   "snapshot_finished_at": "2026-12-30T15:03:41+00:00",
+   "snapshot_started_at": "2026-12-30T14:55:04+00:00",
+   "splits": {
+    "test": {
+     "answers:1": 150,
+     "answers:11+": 1,
+     "answers:2": 33,
+     "answers:3": 12,
+     "answers:4-5": 6,
+     "answers:6-10": 8,
+     "bot_author": 0,
+     "chinese_title": 2164,
+     "closed_as_duplicate": 234,
+     "duplicate_days_to_close_over_30": 21,
+     "duplicate_flag:closed_by_author": 4,
+     "duplicate_flag:target_later": 10,
+     "issues": 3157,
+     "judge:human": 234,
+     "kind:canonical_with_earlier": 18,
+     "kind:duplicate": 210,
+     "kind:duplicate_no_earlier": 16,
+     "kind:duplicate_no_target": 8,
+     "kind:not_duplicate": 2905,
+     "label_events_bot": 0,
+     "label_events_human_5_to_60s": 49,
+     "label_events_human_after": 4863,
+     "label_events_unknown_actor": 3,
+     "open": 182,
+     "timeline_over_100_events": 0,
+     "with_gold_label": 2288,
+     "with_human_label_later_removed": 417,
+     "with_label_at_creation": 48
+    }
+   },
+   "test_only": true,
+   "text": {
+    "body_edited": 561,
+    "corpus_edited_without_history": 715,
+    "corpus_stripped_duplicate_line": 0,
+    "corpus_stripped_later_reference": 4,
+    "edited_in_duplicate_line": 0,
+    "edited_in_later_reference": 0,
+    "original_body_recovered": 561,
+    "original_differs": 559,
+    "title_renamed": 1893
+   }
+  },
+  "astral-sh/uv": {
+   "clusters_all_time": {
+    "by_size": {
+     "2": 113,
+     "3": 23,
+     "4-5": 6,
+     "6-10": 7
+    },
+    "count": 149,
+    "largest": 10
+   },
+   "created_before_a_lower_number": 7,
+   "duplicate_links_all_time": 227,
+   "issues_fetched": 9570,
+   "issues_reported_by_github": 9570,
+   "labels": {
+    "dev": {
+     "distinct": 46,
+     "top": [
+      [
+       "question",
+       577
+      ],
+      [
+       "needs-mre",
+       228
+      ],
+      [
+       "external",
+       119
+      ],
+      [
+       "bug",
+       97
+      ],
+      [
+       "area:error-messages",
+       83
+      ],
+      [
+       "needs-decision",
+       80
+      ],
+      [
+       "enhancement",
+       79
+      ],
+      [
+       "area:windows",
+       70
+      ],
+      [
+       "documentation",
+       70
+      ],
+      [
+       "wish",
+       68
+      ],
+      [
+       "help wanted",
+       52
+      ],
+      [
+       "great writeup",
+       43
+      ],
+      [
+       "good first issue",
+       41
+      ],
+      [
+       "duplicate",
+       40
+      ],
+      [
+       "compatibility",
+       40
+      ],
+      [
+       "area:configuration",
+       29
+      ],
+      [
+       "area:cli",
+       28
+      ],
+      [
+       "needs-design",
+       26
+      ],
+      [
+       "area:build-backend",
+       23
+      ],
+      [
+       "area:cache",
+       15
+      ],
+      [
+       "performance",
+       15
+      ],
+      [
+       "area:network",
+       13
+      ],
+      [
+       "breaking",
+       12
+      ],
+      [
+       "internal:testing",
+       12
+      ],
+      [
+       "internal:releases",
+       11
+      ]
+     ]
+    },
+    "test": {
+     "distinct": 32,
+     "top": [
+      [
+       "question",
+       45
+      ],
+      [
+       "needs-mre",
+       17
+      ],
+      [
+       "external",
+       16
+      ],
+      [
+       "area:windows",
+       16
+      ],
+      [
+       "bug",
+       14
+      ],
+      [
+       "needs-decision",
+       13
+      ],
+      [
+       "enhancement",
+       12
+      ],
+      [
+       "needs-design",
+       9
+      ],
+      [
+       "area:uv-audit",
+       6
+      ],
+      [
+       "bot:ai-policy-comment",
+       6
+      ],
+      [
+       "great writeup",
+       4
+      ],
+      [
+       "performance",
+       4
+      ],
+      [
+       "documentation",
+       4
+      ],
+      [
+       "area:error-messages",
+       4
+      ],
+      [
+       "preview",
+       4
+      ],
+      [
+       "area:configuration",
+       3
+      ],
+      [
+       "dependencies",
+       2
+      ],
+      [
+       "area:build-backend",
+       2
+      ],
+      [
+       "area:registry",
+       2
+      ],
+      [
+       "breaking",
+       2
+      ],
+      [
+       "area:cli",
+       2
+      ],
+      [
+       "area:resolver",
+       1
+      ],
+      [
+       "area:json-output",
+       1
+      ],
+      [
+       "internal:testing",
+       1
+      ],
+      [
+       "duplicate",
+       1
+      ]
+     ]
+    }
+   },
+   "repository_labels": 89,
+   "snapshot_finished_at": "2026-12-30T15:09:53+00:00",
+   "snapshot_started_at": "2026-12-30T14:56:02+00:00",
+   "splits": {
+    "dev": {
+     "answers:1": 109,
+     "answers:2": 30,
+     "answers:3": 11,
+     "answers:4-5": 13,
+     "answers:6-10": 10,
+     "bot_author": 2,
+     "chinese_title": 6,
+     "closed_as_duplicate": 232,
+     "duplicate_days_to_close_over_30": 20,
+     "duplicate_flag:closed_by_author": 31,
+     "duplicate_flag:closer_unknown": 1,
+     "duplicate_flag:target_later": 5,
+     "issues": 4406,
+     "judge:human": 229,
+     "judge:unknown": 3,
+     "kind:canonical_with_earlier": 11,
+     "kind:duplicate": 173,
+     "kind:duplicate_no_earlier": 11,
+     "kind:duplicate_no_target": 45,
+     "kind:duplicate_other_repo": 3,
+     "kind:duplicate_other_signal": 20,
+     "kind:not_duplicate": 4143,
+     "label_events_bot": 1,
+     "label_events_human_5_to_60s": 189,
+     "label_events_human_after": 2120,
+     "label_events_unknown_actor": 0,
+     "open": 1456,
+     "timeline_over_100_events": 0,
+     "with_gold_label": 1640,
+     "with_human_label_later_removed": 135,
+     "with_label_at_creation": 3909
+    },
+    "test": {
+     "answers:1": 7,
+     "answers:2": 2,
+     "answers:3": 1,
+     "answers:4-5": 1,
+     "answers:6-10": 4,
+     "bot_author": 0,
+     "chinese_title": 0,
+     "closed_as_duplicate": 20,
+     "duplicate_days_to_close_over_30": 1,
+     "duplicate_flag:target_later": 1,
+     "issues": 511,
+     "judge:human": 20,
+     "kind:canonical_with_earlier": 3,
+     "kind:duplicate": 15,
+     "kind:duplicate_no_earlier": 1,
+     "kind:duplicate_no_target": 4,
+     "kind:not_duplicate": 488,
+     "label_events_bot": 3,
+     "label_events_human_5_to_60s": 7,
+     "label_events_human_after": 209,
+     "label_events_unknown_actor": 0,
+     "open": 237,
+     "timeline_over_100_events": 0,
+     "with_gold_label": 169,
+     "with_human_label_later_removed": 7,
+     "with_label_at_creation": 389
+    }
+   },
+   "test_only": false,
+   "text": {
+    "body_edited": 1610,
+    "corpus_edited_without_history": 1275,
+    "corpus_stripped_duplicate_line": 0,
+    "corpus_stripped_later_reference": 27,
+    "edited_in_duplicate_line": 0,
+    "edited_in_later_reference": 22,
+    "eval_edited_without_history": 17,
+    "eval_stripped_duplicate_line": 0,
+    "eval_stripped_later_reference": 1,
+    "original_body_recovered": 1593,
+    "original_differs": 1591,
+    "title_renamed": 529
+   }
+  },
+  "clash-verge-rev/clash-verge-rev": {
+   "clusters_all_time": {
+    "by_size": {
+     "11+": 1,
+     "2": 106,
+     "3": 19,
+     "4-5": 10,
+     "6-10": 4
+    },
+    "count": 140,
+    "largest": 23
+   },
+   "created_before_a_lower_number": 1,
+   "duplicate_links_all_time": 226,
+   "issues_fetched": 6475,
+   "issues_reported_by_github": 6475,
+   "labels": {
+    "dev": {
+     "distinct": 18,
+     "top": [
+      [
+       "platform:windows",
+       551
+      ],
+      [
+       "area:backend",
+       404
+      ],
+      [
+       "platform:macos",
+       295
+      ],
+      [
+       "platform:linux",
+       189
+      ],
+      [
+       "area:ui",
+       186
+      ],
+      [
+       "platform:cross-platform",
+       135
+      ],
+      [
+       "resolution:invalid",
+       102
+      ],
+      [
+       "old",
+       70
+      ],
+      [
+       "upstream",
+       59
+      ],
+      [
+       "area:tray",
+       54
+      ],
+      [
+       "area:packaging",
+       50
+      ],
+      [
+       "impact:performance",
+       38
+      ],
+      [
+       "resolution:duplicate",
+       33
+      ],
+      [
+       "bug",
+       22
+      ],
+      [
+       "enhancement",
+       12
+      ],
+      [
+       "area:i18n",
+       7
+      ],
+      [
+       "dependencies",
+       4
+      ],
+      [
+       "impact:breaking",
+       3
+      ]
+     ]
+    },
+    "test": {
+     "distinct": 20,
+     "top": [
+      [
+       "area:backend",
+       258
+      ],
+      [
+       "platform:windows",
+       201
+      ],
+      [
+       "platform:macos",
+       160
+      ],
+      [
+       "resolution:invalid",
+       100
+      ],
+      [
+       "platform:cross-platform",
+       83
+      ],
+      [
+       "area:ui",
+       81
+      ],
+      [
+       "bug",
+       74
+      ],
+      [
+       "platform:linux",
+       56
+      ],
+      [
+       "ai-slop:high",
+       42
+      ],
+      [
+       "area:packaging",
+       38
+      ],
+      [
+       "upstream",
+       38
+      ],
+      [
+       "impact:performance",
+       35
+      ],
+      [
+       "old",
+       29
+      ],
+      [
+       "area:tray",
+       22
+      ],
+      [
+       "resolution:duplicate",
+       21
+      ],
+      [
+       "enhancement",
+       19
+      ],
+      [
+       "impact:breaking",
+       9
+      ],
+      [
+       "ai-slop:med",
+       7
+      ],
+      [
+       "area:i18n",
+       7
+      ],
+      [
+       "dependencies",
+       1
+      ]
+     ]
+    }
+   },
+   "repository_labels": 27,
+   "snapshot_finished_at": "2026-12-30T15:08:18+00:00",
+   "snapshot_started_at": "2026-12-30T14:56:02+00:00",
+   "splits": {
+    "dev": {
+     "answers:1": 80,
+     "answers:11+": 11,
+     "answers:2": 25,
+     "answers:3": 11,
+     "answers:4-5": 10,
+     "answers:6-10": 10,
+     "bot_author": 6,
+     "chinese_title": 2866,
+     "closed_as_duplicate": 176,
+     "duplicate_days_to_close_over_30": 20,
+     "duplicate_flag:bot_hint": 2,
+     "duplicate_flag:closed_by_author": 6,
+     "duplicate_flag:target_later": 26,
+     "issues": 3281,
+     "judge:human": 176,
+     "kind:canonical_with_earlier": 18,
+     "kind:duplicate": 147,
+     "kind:duplicate_no_earlier": 19,
+     "kind:duplicate_no_target": 10,
+     "kind:duplicate_other_signal": 17,
+     "kind:not_duplicate": 3070,
+     "label_events_bot": 0,
+     "label_events_human_5_to_60s": 34,
+     "label_events_human_after": 2328,
+     "label_events_unknown_actor": 0,
+     "open": 277,
+     "timeline_over_100_events": 0,
+     "with_gold_label": 1184,
+     "with_human_label_later_removed": 66,
+     "with_label_at_creation": 3169
+    },
+    "test": {
+     "answers:1": 32,
+     "answers:2": 6,
+     "answers:3": 3,
+     "answers:4-5": 3,
+     "answers:6-10": 1,
+     "bot_author": 6,
+     "chinese_title": 665,
+     "closed_as_duplicate": 49,
+     "duplicate_days_to_close_over_30": 0,
+     "issues": 858,
+     "judge:human": 49,
+     "kind:canonical_with_earlier": 4,
+     "kind:duplicate": 45,
+     "kind:duplicate_no_earlier": 4,
+     "kind:duplicate_other_signal": 3,
+     "kind:not_duplicate": 802,
+     "label_events_bot": 0,
+     "label_events_human_5_to_60s": 7,
+     "label_events_human_after": 1304,
+     "label_events_unknown_actor": 0,
+     "open": 240,
+     "timeline_over_100_events": 0,
+     "with_gold_label": 601,
+     "with_human_label_later_removed": 15,
+     "with_label_at_creation": 692
+    }
+   },
+   "test_only": false,
+   "text": {
+    "body_edited": 874,
+    "corpus_edited_without_history": 405,
+    "corpus_stripped_duplicate_line": 0,
+    "corpus_stripped_later_reference": 1,
+    "edited_in_duplicate_line": 0,
+    "edited_in_later_reference": 2,
+    "original_body_recovered": 874,
+    "original_differs": 794,
+    "title_renamed": 381
+   }
+  },
+  "flutter/flutter": {
+   "clusters_all_time": {
+    "by_size": {
+     "11+": 13,
+     "2": 728,
+     "3": 128,
+     "4-5": 67,
+     "6-10": 23
+    },
+    "count": 959,
+    "largest": 56
+   },
+   "created_before_a_lower_number": 352,
+   "duplicate_links_all_time": 1577,
+   "issues_fetched": 117948,
+   "issues_reported_by_github": 117948,
+   "labels": {
+    "dev": {
+     "distinct": 301,
+     "top": [
+      [
+       "P2",
+       2608
+      ],
+      [
+       "r: duplicate",
+       1332
+      ],
+      [
+       "has reproducible steps",
+       1323
+      ],
+      [
+       "waiting for response",
+       1084
+      ],
+      [
+       "framework",
+       1056
+      ],
+      [
+       "r: fixed",
+       1028
+      ],
+      [
+       "package",
+       923
+      ],
+      [
+       "r: invalid",
+       900
+      ],
+      [
+       "c: proposal",
+       825
+      ],
+      [
+       "in triage",
+       812
+      ],
+      [
+       "engine",
+       734
+      ],
+      [
+       "P3",
+       702
+      ],
+      [
+       "P1",
+       701
+      ],
+      [
+       "platform-android",
+       656
+      ],
+      [
+       "triaged-engine",
+       647
+      ],
+      [
+       "team-engine",
+       622
+      ],
+      [
+       "platform-ios",
+       579
+      ],
+      [
+       "team-framework",
+       558
+      ],
+      [
+       "tool",
+       557
+      ],
+      [
+       "p: material_ui",
+       551
+      ],
+      [
+       "triaged-framework",
+       532
+      ],
+      [
+       "c: new feature",
+       527
+      ],
+      [
+       "team-design",
+       509
+      ],
+      [
+       "triaged-ios",
+       504
+      ],
+      [
+       "triaged-design",
+       485
+      ]
+     ]
+    },
+    "test": {
+     "distinct": 225,
+     "top": [
+      [
+       "P2",
+       1235
+      ],
+      [
+       "has reproducible steps",
+       551
+      ],
+      [
+       "engine",
+       534
+      ],
+      [
+       "package",
+       399
+      ],
+      [
+       "P1",
+       352
+      ],
+      [
+       "triaged-engine",
+       326
+      ],
+      [
+       "team-engine",
+       306
+      ],
+      [
+       "platform-android",
+       292
+      ],
+      [
+       "waiting for response",
+       269
+      ],
+      [
+       "c: proposal",
+       252
+      ],
+      [
+       "e: impeller",
+       242
+      ],
+      [
+       "triaged-ios",
+       237
+      ],
+      [
+       "platform-ios",
+       235
+      ],
+      [
+       "tool",
+       219
+      ],
+      [
+       "framework",
+       214
+      ],
+      [
+       "team-design",
+       190
+      ],
+      [
+       "triaged-design",
+       189
+      ],
+      [
+       "team-ios",
+       188
+      ],
+      [
+       "team-android",
+       183
+      ],
+      [
+       "triaged-android",
+       176
+      ],
+      [
+       "P3",
+       175
+      ],
+      [
+       "team-web",
+       162
+      ],
+      [
+       "p: material_ui",
+       161
+      ],
+      [
+       "platform-web",
+       160
+      ],
+      [
+       "a: accessibility",
+       151
+      ]
+     ]
+    }
+   },
+   "repository_labels": 502,
+   "snapshot_finished_at": "2026-12-30T15:46:37+00:00",
+   "snapshot_started_at": "2026-12-30T14:56:11+00:00",
+   "splits": {
+    "dev": {
+     "answers:1": 709,
+     "answers:11+": 88,
+     "answers:2": 181,
+     "answers:3": 87,
+     "answers:4-5": 87,
+     "answers:6-10": 90,
+     "bot_author": 282,
+     "chinese_title": 49,
+     "closed_as_duplicate": 1303,
+     "duplicate_days_to_close_over_30": 15,
+     "duplicate_flag:bot_author": 12,
+     "duplicate_flag:closed_by_author": 30,
+     "duplicate_flag:target_later": 5,
+     "issues": 11966,
+     "judge:human": 1303,
+     "kind:canonical_with_earlier": 44,
+     "kind:duplicate": 1242,
+     "kind:duplicate_no_earlier": 35,
+     "kind:duplicate_no_target": 24,
+     "kind:duplicate_other_repo": 2,
+     "kind:duplicate_other_signal": 193,
+     "kind:not_duplicate": 10426,
+     "label_events_bot": 468,
+     "label_events_human_5_to_60s": 2096,
+     "label_events_human_after": 48557,
+     "label_events_unknown_actor": 0,
+     "open": 1980,
+     "timeline_over_100_events": 0,
+     "with_gold_label": 8707,
+     "with_human_label_later_removed": 6354,
+     "with_label_at_creation": 4154
+    },
+    "test": {
+     "answers:1": 131,
+     "answers:11+": 6,
+     "answers:2": 26,
+     "answers:3": 9,
+     "answers:4-5": 6,
+     "answers:6-10": 2,
+     "bot_author": 142,
+     "chinese_title": 7,
+     "closed_as_duplicate": 195,
+     "duplicate_days_to_close_over_30": 5,
+     "duplicate_flag:closed_by_author": 13,
+     "duplicate_flag:closer_unknown": 1,
+     "duplicate_flag:target_later": 1,
+     "issues": 3540,
+     "judge:human": 194,
+     "judge:unknown": 1,
+     "kind:canonical_with_earlier": 10,
+     "kind:duplicate": 180,
+     "kind:duplicate_no_earlier": 9,
+     "kind:duplicate_no_target": 6,
+     "kind:duplicate_other_signal": 20,
+     "kind:not_duplicate": 3315,
+     "label_events_bot": 75,
+     "label_events_human_5_to_60s": 718,
+     "label_events_human_after": 16240,
+     "label_events_unknown_actor": 0,
+     "open": 1206,
+     "timeline_over_100_events": 0,
+     "with_gold_label": 2775,
+     "with_human_label_later_removed": 1789,
+     "with_label_at_creation": 1268
+    }
+   },
+   "test_only": false,
+   "text": {
+    "body_edited": 4798,
+    "corpus_edited_without_history": 34725,
+    "corpus_stripped_duplicate_line": 5,
+    "corpus_stripped_later_reference": 703,
+    "edited_in_duplicate_line": 0,
+    "edited_in_later_reference": 177,
+    "eval_edited_without_history": 40,
+    "eval_stripped_duplicate_line": 0,
+    "eval_stripped_later_reference": 4,
+    "original_body_recovered": 4758,
+    "original_differs": 4749,
+    "title_renamed": 2164
+   }
+  },
+  "godotengine/godot": {
+   "clusters_all_time": {
+    "by_size": {
+     "11+": 3,
+     "2": 465,
+     "3": 67,
+     "4-5": 28,
+     "6-10": 5
+    },
+    "count": 568,
+    "largest": 14
+   },
+   "created_before_a_lower_number": 53,
+   "duplicate_links_all_time": 758,
+   "issues_fetched": 65043,
+   "issues_reported_by_github": 65043,
+   "labels": {
+    "dev": {
+     "distinct": 55,
+     "top": [
+      [
+       "bug",
+       5251
+      ],
+      [
+       "topic:editor",
+       2472
+      ],
+      [
+       "archived",
+       2172
+      ],
+      [
+       "regression",
+       1113
+      ],
+      [
+       "topic:rendering",
+       937
+      ],
+      [
+       "confirmed",
+       861
+      ],
+      [
+       "topic:3d",
+       808
+      ],
+      [
+       "topic:gui",
+       802
+      ],
+      [
+       "needs testing",
+       784
+      ],
+      [
+       "discussion",
+       758
+      ],
+      [
+       "crash",
+       682
+      ],
+      [
+       "topic:platforms",
+       548
+      ],
+      [
+       "topic:core",
+       518
+      ],
+      [
+       "topic:gdscript",
+       467
+      ],
+      [
+       "usability",
+       451
+      ],
+      [
+       "enhancement",
+       363
+      ],
+      [
+       "topic:2d",
+       354
+      ],
+      [
+       "documentation",
+       335
+      ],
+      [
+       "topic:animation",
+       335
+      ],
+      [
+       "platform:linuxbsd",
+       323
+      ],
+      [
+       "topic:input",
+       303
+      ],
+      [
+       "platform:android",
+       274
+      ],
+      [
+       "platform:windows",
+       270
+      ],
+      [
+       "topic:physics",
+       261
+      ],
+      [
+       "topic:import",
+       228
+      ]
+     ]
+    },
+    "test": {
+     "distinct": 52,
+     "top": [
+      [
+       "bug",
+       1483
+      ],
+      [
+       "topic:editor",
+       756
+      ],
+      [
+       "archived",
+       506
+      ],
+      [
+       "needs testing",
+       403
+      ],
+      [
+       "regression",
+       332
+      ],
+      [
+       "confirmed",
+       292
+      ],
+      [
+       "topic:platforms",
+       264
+      ],
+      [
+       "topic:rendering",
+       255
+      ],
+      [
+       "topic:3d",
+       207
+      ],
+      [
+       "topic:gui",
+       191
+      ],
+      [
+       "crash",
+       174
+      ],
+      [
+       "discussion",
+       146
+      ],
+      [
+       "usability",
+       123
+      ],
+      [
+       "topic:core",
+       104
+      ],
+      [
+       "topic:gdscript",
+       99
+      ],
+      [
+       "topic:2d",
+       87
+      ],
+      [
+       "platform:android",
+       83
+      ],
+      [
+       "enhancement",
+       78
+      ],
+      [
+       "platform:macos",
+       69
+      ],
+      [
+       "platform:linuxbsd",
+       69
+      ],
+      [
+       "topic:animation",
+       68
+      ],
+      [
+       "topic:input",
+       65
+      ],
+      [
+       "documentation",
+       64
+      ],
+      [
+       "platform:windows",
+       64
+      ],
+      [
+       "performance",
+       60
+      ]
+     ]
+    }
+   },
+   "repository_labels": 69,
+   "snapshot_finished_at": "2026-12-30T15:24:41+00:00",
+   "snapshot_started_at": "2026-12-30T14:56:02+00:00",
+   "splits": {
+    "dev": {
+     "answers:1": 387,
+     "answers:11+": 2,
+     "answers:2": 73,
+     "answers:3": 31,
+     "answers:4-5": 25,
+     "answers:6-10": 18,
+     "bot_author": 0,
+     "chinese_title": 5,
+     "closed_as_duplicate": 611,
+     "duplicate_days_to_close_over_30": 46,
+     "duplicate_flag:closed_by_author": 61,
+     "duplicate_flag:closer_unknown": 1,
+     "duplicate_flag:target_later": 2,
+     "issues": 8326,
+     "judge:human": 606,
+     "judge:unknown": 5,
+     "kind:canonical_with_earlier": 19,
+     "kind:duplicate": 536,
+     "kind:duplicate_no_earlier": 16,
+     "kind:duplicate_no_target": 37,
+     "kind:duplicate_other_repo": 22,
+     "kind:not_duplicate": 7696,
+     "label_events_bot": 0,
+     "label_events_human_5_to_60s": 681,
+     "label_events_human_after": 26723,
+     "label_events_unknown_actor": 0,
+     "open": 3176,
+     "timeline_over_100_events": 0,
+     "with_gold_label": 7864,
+     "with_human_label_later_removed": 2051,
+     "with_label_at_creation": 672
+    },
+    "test": {
+     "answers:1": 73,
+     "answers:11+": 1,
+     "answers:2": 17,
+     "answers:3": 3,
+     "answers:4-5": 2,
+     "answers:6-10": 1,
+     "bot_author": 0,
+     "chinese_title": 5,
+     "closed_as_duplicate": 114,
+     "duplicate_days_to_close_over_30": 3,
+     "duplicate_flag:closed_by_author": 12,
+     "issues": 2260,
+     "judge:human": 114,
+     "kind:canonical_with_earlier": 7,
+     "kind:duplicate": 97,
+     "kind:duplicate_no_earlier": 3,
+     "kind:duplicate_no_target": 7,
+     "kind:duplicate_other_repo": 7,
+     "kind:not_duplicate": 2139,
+     "label_events_bot": 0,
+     "label_events_human_5_to_60s": 236,
+     "label_events_human_after": 7510,
+     "label_events_unknown_actor": 0,
+     "open": 985,
+     "timeline_over_100_events": 0,
+     "with_gold_label": 2108,
+     "with_human_label_later_removed": 687,
+     "with_label_at_creation": 209
+    }
+   },
+   "test_only": false,
+   "text": {
+    "body_edited": 4170,
+    "corpus_edited_without_history": 19644,
+    "corpus_stripped_duplicate_line": 1,
+    "corpus_stripped_later_reference": 293,
+    "edited_in_duplicate_line": 0,
+    "edited_in_later_reference": 52,
+    "eval_edited_without_history": 1,
+    "eval_stripped_duplicate_line": 0,
+    "eval_stripped_later_reference": 0,
+    "original_body_recovered": 4169,
+    "original_differs": 4163,
+    "title_renamed": 1765
+   }
+  },
+  "ollama/ollama": {
+   "clusters_all_time": {
+    "by_size": {
+     "11+": 6,
+     "2": 260,
+     "3": 72,
+     "4-5": 39,
+     "6-10": 17
+    },
+    "count": 394,
+    "largest": 17
+   },
+   "created_before_a_lower_number": 0,
+   "duplicate_links_all_time": 715,
+   "issues_fetched": 11957,
+   "issues_reported_by_github": 11957,
+   "labels": {
+    "dev": {
+     "distinct": 38,
+     "top": [
+      [
+       "needs more info",
+       241
+      ],
+      [
+       "app",
+       102
+      ],
+      [
+       "question",
+       78
+      ],
+      [
+       "model",
+       58
+      ],
+      [
+       "cloud",
+       54
+      ],
+      [
+       "windows",
+       52
+      ],
+      [
+       "amd",
+       50
+      ],
+      [
+       "nvidia",
+       38
+      ],
+      [
+       "ollama.com",
+       37
+      ],
+      [
+       "macos",
+       33
+      ],
+      [
+       "documentation",
+       31
+      ],
+      [
+       "bug",
+       29
+      ],
+      [
+       "linux",
+       28
+      ],
+      [
+       "networking",
+       26
+      ],
+      [
+       "gpu",
+       22
+      ],
+      [
+       "feature request",
+       22
+      ],
+      [
+       "vulkan",
+       17
+      ],
+      [
+       "install",
+       16
+      ],
+      [
+       "performance",
+       14
+      ],
+      [
+       "build",
+       14
+      ],
+      [
+       "docker",
+       12
+      ],
+      [
+       "memory",
+       11
+      ],
+      [
+       "tools",
+       10
+      ],
+      [
+       "thinking",
+       9
+      ],
+      [
+       "intel",
+       7
+      ]
+     ]
+    },
+    "test": {
+     "distinct": 28,
+     "top": [
+      [
+       "needs more info",
+       95
+      ],
+      [
+       "cloud",
+       63
+      ],
+      [
+       "model",
+       41
+      ],
+      [
+       "mlx",
+       25
+      ],
+      [
+       "0.30",
+       19
+      ],
+      [
+       "macos",
+       13
+      ],
+      [
+       "app",
+       13
+      ],
+      [
+       "bug",
+       12
+      ],
+      [
+       "feature request",
+       11
+      ],
+      [
+       "nvidia",
+       6
+      ],
+      [
+       "question",
+       6
+      ],
+      [
+       "ollama.com",
+       6
+      ],
+      [
+       "windows",
+       5
+      ],
+      [
+       "performance",
+       5
+      ],
+      [
+       "amd",
+       4
+      ],
+      [
+       "documentation",
+       4
+      ],
+      [
+       "launch",
+       4
+      ],
+      [
+       "cli",
+       3
+      ],
+      [
+       "vulkan",
+       3
+      ],
+      [
+       "build",
+       2
+      ],
+      [
+       "networking",
+       2
+      ],
+      [
+       "intel",
+       1
+      ],
+      [
+       "memory",
+       1
+      ],
+      [
+       "registry",
+       1
+      ],
+      [
+       "docker",
+       1
+      ]
+     ]
+    }
+   },
+   "repository_labels": 51,
+   "snapshot_finished_at": "2026-12-30T15:17:41+00:00",
+   "snapshot_started_at": "2026-12-30T14:56:02+00:00",
+   "splits": {
+    "dev": {
+     "answers:1": 271,
+     "answers:11+": 17,
+     "answers:2": 104,
+     "answers:3": 45,
+     "answers:4-5": 41,
+     "answers:6-10": 32,
+     "bot_author": 4,
+     "chinese_title": 81,
+     "closed_as_duplicate": 563,
+     "duplicate_days_to_close_over_30": 50,
+     "duplicate_flag:closed_by_author": 21,
+     "duplicate_flag:target_later": 7,
+     "issues": 5082,
+     "judge:human": 563,
+     "kind:canonical_with_earlier": 47,
+     "kind:duplicate": 510,
+     "kind:duplicate_no_earlier": 42,
+     "kind:duplicate_no_target": 10,
+     "kind:duplicate_other_repo": 1,
+     "kind:not_duplicate": 4472,
+     "label_events_bot": 0,
+     "label_events_human_5_to_60s": 19,
+     "label_events_human_after": 1042,
+     "label_events_unknown_actor": 0,
+     "open": 1303,
+     "timeline_over_100_events": 0,
+     "with_gold_label": 853,
+     "with_human_label_later_removed": 7,
+     "with_label_at_creation": 4349
+    },
+    "test": {
+     "answers:1": 67,
+     "answers:11+": 2,
+     "answers:2": 24,
+     "answers:3": 13,
+     "answers:4-5": 20,
+     "answers:6-10": 9,
+     "bot_author": 1,
+     "chinese_title": 11,
+     "closed_as_duplicate": 139,
+     "duplicate_days_to_close_over_30": 3,
+     "duplicate_flag:closed_by_author": 6,
+     "duplicate_flag:target_later": 1,
+     "issues": 1373,
+     "judge:human": 139,
+     "kind:canonical_with_earlier": 3,
+     "kind:duplicate": 135,
+     "kind:duplicate_no_earlier": 3,
+     "kind:duplicate_no_target": 1,
+     "kind:not_duplicate": 1231,
+     "label_events_bot": 0,
+     "label_events_human_5_to_60s": 6,
+     "label_events_human_after": 352,
+     "label_events_unknown_actor": 0,
+     "open": 629,
+     "timeline_over_100_events": 0,
+     "with_gold_label": 296,
+     "with_human_label_later_removed": 3,
+     "with_label_at_creation": 777
+    }
+   },
+   "test_only": false,
+   "text": {
+    "body_edited": 1667,
+    "corpus_edited_without_history": 1183,
+    "corpus_stripped_duplicate_line": 0,
+    "corpus_stripped_later_reference": 5,
+    "edited_in_duplicate_line": 0,
+    "edited_in_later_reference": 14,
+    "eval_edited_without_history": 6,
+    "eval_stripped_duplicate_line": 0,
+    "eval_stripped_later_reference": 0,
+    "original_body_recovered": 1661,
+    "original_differs": 1660,
+    "title_renamed": 478
+   }
+  }
+ },
+ "sha256": {
+  "1Panel-dev__1Panel.jsonl": "ed854bf3beeb1e8521fc473c6d380426d70a6cf203d83072d8907ea9679f8571",
+  "astral-sh__uv.jsonl": "5bc47eb6f443e29e4880c2b1c80f7a1bdc08b0ca04f4d43568924fd8bbad5712",
+  "clash-verge-rev__clash-verge-rev.jsonl": "bd99c7d08443379c2f4367a3de60bba018a2409c3026bd830f34757a7c8e954c",
+  "flutter__flutter.jsonl": "6a484198e0994039c139f3143434ace47778d40cd6f7b070689bf51d968e2975",
+  "godotengine__godot.jsonl": "2d901a49a45df6478e4a1d630b433ac82ead798cd6d8ab6479fad832f839b384",
+  "ollama__ollama.jsonl": "0d1437e89afb873cd49117d1d40cd5e79431295faabb5509c77a6480da7e6a8a"
+ },
+ "test_start": "2026-06-01T00:00:00Z",
+ "version": "v1"
+}
