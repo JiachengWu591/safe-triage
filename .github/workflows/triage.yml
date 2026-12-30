@@ -1,0 +1,97 @@
+# safe-triage: the reusable workflow other repositories call.
+#
+# Two jobs, on purpose:
+#   read  may read the issue (and, from P3, call a model). Its token cannot write.
+#   act   may write to the issue. It has no model and no model key, and its
+#         code does not read the issue's title or body.
+#
+# Rules for editing this file (tests/test_structure.py enforces them):
+#   - No issue text in an expression. `${{ github.event.issue.title }}` or
+#     `.body` anywhere in this file is a bug: the text would be pasted into a
+#     script. Only the issue number, an integer, is passed along.
+#   - Values reach scripts through `env:`, never inside `run:`.
+#   - Third-party actions are pinned to a full commit id.
+#   - Neither job writes to the Actions cache.
+
+name: safe-triage
+
+on:
+  workflow_call:
+    inputs:
+      p0_fixture:
+        description: "P0 only: which canned result the read job hands over. Removed in P3."
+        type: string
+        required: false
+        default: ok
+
+# Nothing by default. Each job asks for exactly what it needs.
+permissions: {}
+
+# Neither job may restore from or save to the Actions cache. A job that handles
+# text anybody can write must never be able to leave something in a cache that
+# a release workflow later restores.
+cache-mode: none
+
+jobs:
+  read:
+    name: read (cannot write)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      result: ${{ steps.read.outputs.result }}
+    steps:
+      - name: Check out safe-triage at the commit the caller pinned
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: _safe-triage
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+
+      - name: Read the issue
+        id: read
+        env:
+          PYTHONPATH: ${{ github.workspace }}/_safe-triage/src
+          P0_FIXTURE: ${{ inputs.p0_fixture }}
+        run: uv run --project _safe-triage --frozen --no-dev python -m safetriage.read
+
+  act:
+    name: act (no model, no issue text)
+    needs: read
+    # Runs even when read failed or timed out, so that the issue still gets `needs-person`.
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Check out safe-triage at the commit the caller pinned
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: _safe-triage
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+
+      - name: Check the result, then label and comment
+        env:
+          PYTHONPATH: ${{ github.workspace }}/_safe-triage/src
+          GITHUB_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          READ_JOB_RESULT: ${{ needs.read.result }}
+          READ_OUTPUT: ${{ needs.read.outputs.result }}
+        run: uv run --project _safe-triage --frozen --no-dev python -m safetriage.act

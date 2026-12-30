@@ -1,0 +1,22 @@
+# Copy this file to .github/workflows/safe-triage.yml in your repository.
+#
+# Replace OWNER with the account that hosts safe-triage and COMMIT with the full
+# commit id of the version you want. A full commit id cannot be moved later; a
+# tag or a branch name can.
+
+name: safe-triage
+
+on:
+  issues:
+    types: [opened]
+
+permissions: {}
+
+jobs:
+  triage:
+    # The most the two jobs inside may use. Each of them narrows this further:
+    # the job that reads the issue gets no write access at all.
+    permissions:
+      contents: read
+      issues: write
+    uses: OWNER/safe-triage/.github/workflows/triage.yml@COMMIT

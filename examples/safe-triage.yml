@@ -1,0 +1,18 @@
+# Copy this file to .github/safe-triage.yml in your repository.
+
+# Set to false to switch safe-triage off without removing the workflow.
+enabled: true
+
+# The only labels safe-triage may suggest. Each one must already exist in the
+# repository. Leave out labels that other bots react to.
+labels:
+  - bug
+  - enhancement
+  - documentation
+  - question
+
+# suggest: name the labels in a comment.  apply: add them to the issue as well.
+mode: suggest
+
+# Language of the fixed comment: en or zh.
+language: en
