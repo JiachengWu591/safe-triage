@@ -19,8 +19,10 @@
 - **read job 不能有写权限，act job 不能有模型 key，act 的代码不读 issue 原文。** 事件文件里的标题和正文、
   接口返回的这两个字段，act 都不读，由测试断言。改工作流或 `act.py`，必须跑结构保证的测试。
 - **act 自己从默认分支读配置**，不信 read 传来的任何名单。"只评论一次"和"最多 3 个编号"由 act 执行。
-- **read job 不写缓存。** 要自建索引，只能由定时任务生成；read job 只读，不许设 `cache-mode: write`。
-  现在两个 job 都是 `cache-mode: none`；要放宽成只读，先记进 `DECISIONS.md`。
+- **read job 不写缓存。** 索引只能由定时任务（`index.yml`，没有模型 key）生成；read job 只读，不许设
+  `cache-mode: write`。D-006 允许 read job 放宽到 `cache-mode: read`，P3 实现；在那之前两个 job 都是 `none`。
+  act 一直是 `none`。
+- **质量门槛和 `eval/METRICS.md` 的算法已经冻结**（2026-12-31，D-007、D-011、D-016），没过也不改。
 - **影子运行也分两个 job**：预测的对本仓库没有写权限，提交的没有模型 key、不读原文。
 - **issue 的文字不能拼进 shell 命令或 `${{ }}` 表达式。** 只能从 `GITHUB_EVENT_PATH` 指向的文件里读。
 - **日志里不能有 issue 原文、模型的输出或理由。** 公开仓库的 Actions 日志谁都能看。
@@ -62,6 +64,9 @@
 - **重复是少数**（约 4%–8%）：只看准确率会骗人，要同时看误报率和"指出的里面有多少是真的"。
 - **GitHub 搜索接口限速很低**（登录后每分钟 30 次，`search_type=hybrid` 每分钟 10 次），批量抓取用 GraphQL。
   工作流里的混合搜索额度是每个仓库每分钟 10 次，并发的运行共用；要检查返回体里的 `search_type`。
+  `GITHUB_TOKEN` 的 GraphQL 额度是每个仓库每小时 1,000 点。
+- **搜索里用 OR 要加括号**：`repo:甲/乙 词1 OR 词2` 会搜到整个 GitHub。标题送进搜索之前，先去掉能被当成搜索语法的字符。
+- **影子运行量不出延迟**：它不发评论，也不是由新 issue 触发的。延迟在自己的测试仓库里量。
 - **不支持 GitHub Enterprise Server**：那里没有 `job.workflow_repository` 和 `job.workflow_sha`。
 - **GitHub Models 已于 2026-07-30 停用**，网上的教程多半过期了。
 - **Windows 开发，Linux 上跑**：文件一律显式写 `encoding="utf-8"`，路径用 `pathlib`。

@@ -49,7 +49,9 @@ here.
 
 - Suggest labels from a list you choose, or add them directly if you prefer. A label the issue
   already has is not suggested again.
-- Name up to three older issues that may be the same.
+- Name up to three older issues that may be the same. Expect it to miss most duplicates: the bar it
+  is held to is naming one in four. An optional daily workflow builds an index of your older issues,
+  which helps it find more.
 - Add `needs-person` when it is unsure, fails, or is being flooded. It does not fail silently. You
   create that label yourself; the tool never creates labels.
 
@@ -74,9 +76,10 @@ choose.
 - **Under attack:** injected instructions, a model assumed to be fully under the attacker's control,
   and attacks specific to GitHub Actions, all in a test repository.
 
-The thresholds are in [PROJECT_SPEC.md](PROJECT_SPEC.md), section 5, and are frozen before the test
-data is used. A threshold is met when the measured value reaches it, and the interval and the sample
-size are published next to every value. A count of zero comes with the number of trials behind it.
+The thresholds are in [PROJECT_SPEC.md](PROJECT_SPEC.md), section 5. They were frozen on 2026-12-31,
+before any use of the test data. A threshold is met when the measured value reaches it, and the
+interval and the sample size are published next to every value. A count of zero comes with the
+number of trials behind it.
 The test data is used once, and the result is published whether or not it meets the thresholds.
 
 ## Known limits, stated in advance
@@ -84,6 +87,9 @@ The test data is used once, and the result is published whether or not it meets 
 - An attacker can still cause a wrong label or a false duplicate, or fill the `needs-person` queue.
 - Labels added with `GITHUB_TOKEN` do not start other workflows, but outside bots may react to them.
   Keep labels that trigger such bots out of your list.
+- Most duplicates will not be named. Two reports of one problem often share almost no words.
+- Without the optional index, or when more than ten issues arrive within a minute, it finds fewer.
+  GitHub switches off scheduled workflows in public repositories after 60 days without activity.
 - The issues used for checking come from large developer tools. Small repositories may differ.
 - Maintainers miss duplicates and mislabel issues, so their records are an imperfect answer key.
 - Correct predictions do not show that maintainers find them useful. Only real installations can.
