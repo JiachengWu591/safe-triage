@@ -41,3 +41,10 @@ strict = true
 files = ["src", "tests", "eval"]
 mypy_path = "src"
 explicit_package_bases = true
+
+# Only eval/embed.py uses these, through `uv run --with`. They are not dependencies, so
+# the type checker must give the same answer whether or not they are installed.
+[[tool.mypy.overrides]]
+module = ["numpy", "onnxruntime", "tokenizers"]
+follow_imports = "skip"
+ignore_missing_imports = true
